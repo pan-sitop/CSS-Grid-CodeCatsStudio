@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid Masterclass - Code Cats Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend:wght@600;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta Oficial Code Cats Studio */
+        :root {
+            --bg-dark: #0f0f14;
+            --cat-blue: #4142F5;
+            --lime-green: #C3FB34;
+            --text-main: #ffffff;
+            --text-muted: #a0a0ab;
+            --border-subtle: rgba(195, 251, 52, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Tipografía */
+        h1, h2, h3, .brand { font-family: 'Lexend', sans-serif; }
+        h1 { font-size: 4rem; color: var(--lime-green); line-height: 1.1; margin-bottom: 1rem; }
+        h2 { font-size: 2.5rem; color: var(--text-main); font-weight: 600; margin-bottom: 1.5rem; }
+        p { font-size: 1.5rem; color: var(--text-muted); line-height: 1.6; max-width: 900px; margin-bottom: 1rem; }
+        strong { color: var(--text-main); }
+        code { font-family: 'Fira Code', monospace; background: rgba(65, 66, 245, 0.15); color: var(--lime-green); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 1.4rem; border: 1px solid rgba(65, 66, 245, 0.5); }
+
+        .brand {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            font-size: 1.4rem;
+            color: var(--lime-green);
+            letter-spacing: 2px;
+            font-weight: 800;
+            z-index: 100;
+        }
+
+        /* Contenedor de Slides */
+        .slides-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Utilidades de Layout Interno */
+        .split { display: flex; gap: 4rem; width: 100%; max-width: 1100px; align-items: center; justify-content: center; text-align: left; margin-top: 2rem; }
+        .split > div { flex: 1; }
+        
+        /* Demos Visuales (Generadas con CSS) */
+        .demo-box { background: var(--bg-dark); border: 2px solid var(--border-subtle); padding: 2rem; border-radius: 12px; margin-top: 2rem; width: 100%; max-width: 800px; position: relative; }
+        
+        .grid-demo-1 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .grid-demo-1 div { background: var(--cat-blue); padding: 2rem 1rem; border-radius: 6px; border: 2px solid var(--lime-green); font-family: 'Lexend'; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;}
+        
+        .grid-demo-fr { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; }
+        .grid-demo-fr div { background: var(--cat-blue); padding: 2rem 1rem; border-radius: 6px; border: 2px solid var(--lime-green); font-family: 'Lexend'; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;}
+
+        .grid-demo-lines { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 100px); gap: 10px; position: relative; padding: 20px;}
+        .grid-demo-lines div { background: rgba(65, 66, 245, 0.2); border: 2px dashed var(--cat-blue); border-radius: 6px; }
+        .line-marker { position: absolute; background: var(--lime-green); color: var(--bg-dark); font-weight: bold; font-family: 'Fira Code'; width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 0.9rem;}
+        
+        /* Demo Placement */
+        .grid-demo-place { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 80px); gap: 10px; }
+        .grid-demo-place .box { background: rgba(65, 66, 245, 0.2); border: 2px dashed var(--cat-blue); border-radius: 6px; }
+        .grid-demo-place .active-box { background: var(--lime-green); color: var(--bg-dark); border: none; font-weight: bold; font-family: 'Lexend'; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; grid-column: 2 / 5; grid-row: 1 / 3; }
+
+        /* Demo Areas */
+        .grid-demo-areas { display: grid; grid-template-areas: "head head head" "side main main" "foot foot foot"; gap: 10px; height: 300px; width: 100%;}
+        .grid-demo-areas > div { border-radius: 6px; font-family: 'Lexend'; display: flex; align-items: center; justify-content: center; color: var(--text-main); font-size: 1.5rem; text-transform: uppercase;}
+        .area-h { grid-area: head; background: var(--cat-blue); border: 2px solid var(--lime-green); }
+        .area-s { grid-area: side; background: rgba(65, 66, 245, 0.4); border: 2px solid var(--cat-blue); }
+        .area-m { grid-area: main; background: rgba(195, 251, 52, 0.1); border: 2px solid var(--lime-green); color: var(--lime-green); }
+        .area-f { grid-area: foot; background: var(--cat-blue); border: 2px solid var(--lime-green); }
+
+        /* Controles */
+        .controls { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 20px; align-items: center; z-index: 100; }
+        .controls button { background: transparent; border: 1px solid var(--cat-blue); color: var(--text-main); padding: 10px 20px; border-radius: 30px; font-family: 'Lexend'; cursor: pointer; transition: 0.2s; }
+        .controls button:hover { background: var(--cat-blue); }
+        .progress-bar { width: 200px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; position: relative;}
+        .progress-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--lime-green); transition: width 0.3s; }
+
+        .bg-blue { background: var(--cat-blue); }
+        .bg-blue h1 { color: var(--lime-green); }
+        .bg-blue p, .bg-blue h2 { color: var(--text-main); }
+    </style>
+</head>
+<body>
+
+    <div class="brand">CODE CATS STUDIO</div>
+
+    <div class="slides-container" id="slides">
+        
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <h1>CSS Grid</h1>
+            <h2>Fundamentos y Grid Areas</h2>
+            <p>Dominando los layouts bidimensionales para interfaces modernas.</p>
+            <br><br>
+            <p style="font-size: 1rem; opacity: 0.5;">Usa las flechas ⬅ ➡ o la barra espaciadora para avanzar</p>
+        </div>
+
+        <!-- Slide 2: Flexbox vs Grid -->
+        <div class="slide">
+            <h1>¿Flexbox o Grid?</h1>
+            <div class="split">
+                <div>
+                    <h2 style="color: var(--lime-green);">FLEXBOX (1 Dimensión)</h2>
+                    <p>Diseñado para alinear elementos en una <strong>sola fila</strong> o en una <strong>sola columna</strong>. Excelente para el contenido de componentes (navbars, botones, tarjetas).</p>
+                </div>
+                <div>
+                    <h2 style="color: var(--cat-blue);">GRID (2 Dimensiones)</h2>
+                    <p>Diseñado para organizar elementos en <strong>filas y columnas simultáneamente</strong>. Excelente para estructurar la "cáscara" o el layout principal de la página.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Diccionario -->
+        <div class="slide">
+            <h1>El Diccionario Grid</h1>
+            <div class="split">
+                <div>
+                    <p>1. <strong>Grid Container:</strong> El elemento padre. <code>display: grid</code></p>
+                    <p>2. <strong>Grid Item:</strong> Los elementos hijos directos.</p>
+                    <p>3. <strong>Grid Track:</strong> Una fila completa o una columna completa.</p>
+                    <p>4. <strong>Grid Line:</strong> Las líneas divisorias (horizontales y verticales) que forman la cuadrícula.</p>
+                </div>
+                <div class="demo-box">
+                    <div class="grid-demo-1">
+                        <div>Item 1</div><div>Item 2</div><div>Item 3</div>
+                        <div>Item 4</div><div>Item 5</div><div>Item 6</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Activación -->
+        <div class="slide">
+            <h1>Definiendo Columnas y Filas</h1>
+            <p>Le indicamos al navegador el tamaño de nuestros "Tracks".</p>
+            <div style="background: var(--bg-dark); padding: 2rem; border-radius: 12px; border: 1px solid var(--cat-blue); margin-top: 2rem;">
+                <code style="font-size: 1.8rem; border: none; background: transparent;">
+                    .container {<br>
+                    &nbsp;&nbsp;<span style="color: #fff;">display: grid;</span><br>
+                    &nbsp;&nbsp;<span style="color: #fff;">grid-template-columns: 200px 300px 200px;</span><br>
+                    &nbsp;&nbsp;<span style="color: #fff;">grid-template-rows: 150px 150px;</span><br>
+                    }
+                </code>
+            </div>
+        </div>
+
+        <!-- Slide 5: La Unidad fr -->
+        <div class="slide">
+            <h1>La Unidad Mágica: "fr"</h1>
+            <p>Significa <strong>Fracción</strong>. Olvídate de sumar porcentajes matemáticos. <code>fr</code> calcula el espacio sobrante disponible y lo reparte proporcionalmente.</p>
+            <p style="margin-top: 1rem;"><code>grid-template-columns: 1fr 2fr 1fr;</code></p>
+            <div class="demo-box">
+                <div class="grid-demo-fr">
+                    <div>1fr</div>
+                    <div>2fr (El doble)</div>
+                    <div>1fr</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Repeat -->
+        <div class="slide">
+            <h1>Simplificando con repeat()</h1>
+            <p>Si tienes muchas columnas del mismo tamaño, no repitas código. Usa la función nativa de CSS <code>repeat(cantidad, tamaño)</code>.</p>
+            <div class="split" style="text-align: center;">
+                <div>
+                    <p style="color: #e63946; font-weight: bold;">En lugar de esto:</p>
+                    <code>grid-template-columns: 1fr 1fr 1fr 1fr;</code>
+                </div>
+                <div>
+                    <p style="color: var(--lime-green); font-weight: bold;">Haz esto:</p>
+                    <code>grid-template-columns: repeat(4, 1fr);</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Gap -->
+        <div class="slide">
+            <h1>El poder del Gap</h1>
+            <p>Antes, separar elementos requería cálculos de <code>margin</code> que rompían los anchos. En Grid, la propiedad <code>gap</code> crea un "pasillo" perfecto entre celdas sin desbordar el contenedor padre.</p>
+            <div style="text-align: left; background: var(--bg-dark); padding: 2rem; border-radius: 12px; border: 1px solid var(--cat-blue); margin-top: 2rem; display: inline-block;">
+                <code>row-gap: 20px;</code> <span style="color: var(--text-muted); font-size: 1.2rem;">(Espacio entre filas)</span><br><br>
+                <code>column-gap: 30px;</code> <span style="color: var(--text-muted); font-size: 1.2rem;">(Espacio entre columnas)</span><br><br>
+                <code>gap: 20px 30px;</code> <span style="color: var(--text-muted); font-size: 1.2rem;">(Atajo: fila columna)</span>
+            </div>
+        </div>
+
+        <!-- Slide 8: Responsive Mágico -->
+        <div class="slide">
+            <h1>Responsive sin Media Queries</h1>
+            <p>Combinando <code>auto-fit</code> (calcula cuántos caben) y <code>minmax()</code> (establece un tamaño mínimo y máximo), Grid reacomoda los elementos automáticamente al encoger la pantalla.</p>
+            <p style="margin-top: 2rem; font-size: 1.8rem; color: var(--lime-green);">El Patrón Definitivo para Tarjetas:</p>
+            <br>
+            <code style="font-size: 2rem; padding: 1rem 2rem;">grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</code>
+        </div>
+
+        <!-- Slide 9: Placement -->
+        <div class="slide">
+            <h1>Placement (Las Líneas)</h1>
+            <p>CSS Grid enumera las líneas invisibles de la cuadrícula, desde el 1. Podemos decirle a un hijo dónde empezar y dónde terminar.</p>
+            <div class="demo-box">
+                <div class="grid-demo-lines">
+                    <!-- Line markers -->
+                    <div class="line-marker" style="top: 0; left: 0; transform: translate(-50%, -50%);">1</div>
+                    <div class="line-marker" style="top: 0; left: 33.33%; transform: translate(-50%, -50%);">2</div>
+                    <div class="line-marker" style="top: 0; left: 66.66%; transform: translate(-50%, -50%);">3</div>
+                    <div class="line-marker" style="top: 0; left: 100%; transform: translate(-50%, -50%);">4</div>
+                    <!-- Boxes -->
+                    <div></div><div></div><div></div>
+                    <div></div><div></div><div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Span -->
+        <div class="slide">
+            <h1>Expandiendo con Span</h1>
+            <div class="split">
+                <div>
+                    <p>En lugar de contar líneas, podemos usar la palabra clave <code>span</code> para decirle a un elemento cuántas celdas debe "absorber".</p>
+                    <br>
+                    <code>grid-column: 2 / span 3;</code>
+                    <p style="font-size: 1.2rem; margin-top: 10px;">(Empieza en la línea 2 y expande 3 columnas hacia la derecha)</p>
+                </div>
+                <div class="demo-box" style="padding: 1rem;">
+                    <div class="grid-demo-place">
+                        <div class="box"></div>
+                        <div class="active-box">grid-column: 2 / 5;<br>grid-row: 1 / 3;</div>
+                        <div class="box"></div><div class="box"></div>
+                        <div class="box"></div><div class="box"></div>
+                        <div class="box"></div><div class="box"></div>
+                        <div class="box"></div><div class="box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Grid Areas -->
+        <div class="slide">
+            <h1>Grid Template Areas</h1>
+            <p>La técnica más visual. Le asignamos un nombre a cada hijo con <code>grid-area</code>. Luego, en el padre, "dibujamos" el layout escribiendo esos nombres entre comillas como arte ASCII.</p>
+            <div class="split">
+                <div>
+                    <code style="font-size: 1.2rem; display: block; border:none; background: transparent;">
+                        grid-template-areas:<br>
+                        &nbsp;"head head head"<br>
+                        &nbsp;"side main main"<br>
+                        &nbsp;"foot foot foot";
+                    </code>
+                </div>
+                <div class="grid-demo-areas">
+                    <div class="area-h">Header</div>
+                    <div class="area-s">Sidebar</div>
+                    <div class="area-m">Main Content</div>
+                    <div class="area-f">Footer</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Transición -->
+        <div class="slide bg-blue">
+            <h1 style="font-size: 5rem;">Hora del Código</h1>
+            <h2>De la teoría a la práctica</h2>
+            <p>Vamos a construir un Dashboard / Blog Layout aplicando las Grid Areas en vivo.</p>
+        </div>
+
+    </div>
+
+    <!-- Controles de Navegación -->
+    <div class="controls">
+        <button id="btn-prev">Anterior</button>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        <button id="btn-next">Siguiente</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        let currentSlide = 0;
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            // Update progress bar
+            const percentage = ((currentSlide + 1) / slides.length) * 100;
+            progress.style.width = percentage + '%';
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        // Mouse clicks on buttons
+        btnNext.addEventListener('click', nextSlide);
+        btnPrev.addEventListener('click', prevSlide);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Init
+        updateSlides();
+    </script>
+</body>
+</html>
